@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>編輯風格示範 — Anthropic Editorial</title>
+<style>
+  :root {
+    --bg:      #FAF9F5;
+    --paper:   #FFFFFF;
+    --ink:     #141413;
+    --clay:    #D97757;
+    --clay-d:  #B85C3E;
+    --oat:     #E3DACC;
+    --olive:   #788C5D;
+    --g100:    #F0EEE6;
+    --g200:    #E6E3DA;
+    --g300:    #D1CFC5;
+    --g500:    #87867F;
+    --g700:    #3D3D3A;
+    --shadow:  rgba(20, 20, 19, 0.10);
+    --serif: ui-serif, "Songti TC", Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", "PingFang TC", Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  }
+  [data-theme="dark"] {
+    --bg:      #1A1917;
+    --paper:   #232220;
+    --ink:     #F0EEE6;
+    --clay:    #E08B67;
+    --clay-d:  #EBA283;
+    --oat:     #57503F;
+    --olive:   #94A878;
+    --g100:    #23221F;
+    --g200:    #2E2C28;
+    --g300:    #3F3D37;
+    --g500:    #8F8D84;
+    --g700:    #C6C3BA;
+    --shadow:  rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    transition: background 200ms ease, color 200ms ease;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px 140px; }
+
+  /* ── masthead ─────────────────────────── */
+
+  header.masthead {
+    padding: 80px 0 56px;
+    border-bottom: 1.5px solid var(--g300);
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--g500);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 24px; height: 1.5px;
+    background: var(--clay);
+  }
+  .theme-toggle {
+    position: absolute;
+    top: 34px; right: 0;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--g500);
+    background: var(--paper);
+    border: 1.5px solid var(--g300);
+    border-radius: 999px;
+    padding: 7px 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: border-color 120ms, color 120ms;
+  }
+  .theme-toggle:hover { border-color: var(--ink); color: var(--ink); }
+  .theme-toggle .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--clay);
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(38px, 5.4vw, 62px);
+    line-height: 1.14;
+    letter-spacing: -0.018em;
+    margin: 0 0 8px;
+    max-width: 17ch;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--clay);
+  }
+  .intro {
+    font-size: 16.5px;
+    color: var(--g700);
+    margin: 22px 0 0;
+    max-width: 640px;
+  }
+  .intro a { color: var(--clay); text-decoration-color: var(--oat); text-underline-offset: 3px; }
+  .intro a:hover { text-decoration-color: var(--clay); }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 48px;
+    align-items: end;
+  }
+  @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } }
+
+  /* hero figure — 色票四宮格 */
+  .hero-fig {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 880px) { .hero-fig { max-width: 360px; margin-top: 28px; } }
+  .hero-fig .q {
+    border-radius: 10px;
+    border: 1.5px solid var(--g300);
+    background: var(--paper);
+    padding: 12px;
+    aspect-ratio: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+  }
+  .hero-fig .q .tag {
+    font-family: var(--mono);
+    font-size: 8.5px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--g500);
+  }
+  .hero-fig .q.c1::before {
+    content: ""; position: absolute; inset: 12px 12px 34px;
+    border-radius: 6px; background: var(--clay);
+  }
+  .hero-fig .q.c2::before {
+    content: ""; position: absolute; inset: 12px 12px 34px;
+    border-radius: 6px; background: var(--oat);
+  }
+  .hero-fig .q.c3::before {
+    content: ""; position: absolute; inset: 12px 12px 34px;
+    border-radius: 6px; background: var(--olive);
+  }
+  .hero-fig .q.c4 {
+    border-color: var(--ink);
+    box-shadow: 0 10px 26px var(--shadow);
+  }
+  .hero-fig .q.c4::before {
+    content: "Aa"; position: absolute; top: 4px; left: 14px;
+    font-family: var(--serif); font-size: 40px; color: var(--clay);
+    font-style: italic;
+  }
+  .hero-fig .q.c4 .tag { color: var(--ink); }
+
+  /* ── toc pills ────────────────────────── */
+
+  nav.toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 26px 0 0;
+  }
+  nav.toc a {
+    font-size: 12.5px;
+    padding: 7px 14px;
+    border: 1.5px solid var(--g300);
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--g700);
+    background: var(--paper);
+    transition: border-color 120ms, color 120ms, background 120ms;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  nav.toc a .n {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--g500);
+  }
+  nav.toc a:hover { border-color: var(--ink); color: var(--ink); }
+  nav.toc a:hover .n { color: var(--clay); }
+
+  /* ── section ──────────────────────────── */
+
+  section {
+    margin-top: 72px;
+    scroll-margin-top: 28px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+  .sec-head .idx {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--clay);
+    font-weight: 600;
+    width: 34px;
+    flex-shrink: 0;
+  }
+  .sec-head h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 27px;
+    margin: 0;
+    letter-spacing: -0.012em;
+  }
+  .sec-head .count {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--g500);
+    background: var(--g100);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .sec-intro {
+    font-size: 14.5px;
+    color: var(--g700);
+    max-width: 700px;
+    margin: 0 0 24px 50px;
+  }
+  @media (max-width: 640px) { .sec-intro { margin-left: 0; } }
+
+  /* ── cards ────────────────────────────── */
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(316px, 1fr));
+    gap: 20px;
+    margin-left: 50px;
+  }
+  @media (max-width: 640px) { .grid { margin-left: 0; } }
+
+  a.card {
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    border: 1.5px solid var(--g300);
+    border-radius: 14px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+    overflow: hidden;
+  }
+  a.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px var(--shadow);
+    border-color: var(--ink);
+  }
+
+  .thumb {
+    height: 132px;
+    background: var(--g100);
+    border-bottom: 1.5px solid var(--g200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    transition: background 150ms ease;
+  }
+  a.card:hover .thumb { background: var(--oat); }
+  .thumb svg {
+    width: 100%; height: 100%;
+    overflow: visible;
+  }
+  .thumb svg .st { stroke: var(--g500); fill: none; stroke-width: 2.5; }
+  .thumb svg .fl { fill: var(--g300); }
+  .thumb svg .cl { fill: var(--clay); }
+  .thumb svg .ol { fill: var(--olive); }
+  .thumb svg .oa { fill: var(--oat); stroke: var(--g500); stroke-width: 2.5; }
+  .thumb svg .sl { fill: var(--ink); }
+  .thumb svg .wh { fill: var(--paper); stroke: var(--g500); stroke-width: 2.5; }
+  .thumb svg .ln { stroke: var(--g500); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+  .thumb svg .lc { stroke: var(--clay); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+  .thumb svg .da { stroke-dasharray: 4 4; }
+  .thumb svg text.serif {
+    font-family: var(--serif); fill: var(--ink);
+  }
+  a.card:hover .thumb svg .fl { fill: var(--g500); }
+  a.card:hover .thumb svg .oa { fill: var(--paper); }
+
+  .body { padding: 18px 20px 16px; display: flex; flex-direction: column; flex: 1; }
+  .title {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 7px;
+    letter-spacing: -0.008em;
+  }
+  .desc {
+    font-size: 13.5px;
+    color: var(--g700);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    flex: 1;
+  }
+  .file {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--g500);
+    border-top: 1px solid var(--g100);
+    padding-top: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .file .arrow { transition: transform 150ms ease; color: var(--g300); }
+  a.card:hover .file { color: var(--clay); }
+  a.card:hover .file .arrow { transform: translateX(3px); color: var(--clay); }
+
+  /* ── footer ───────────────────────────── */
+
+  footer {
+    margin-top: 100px;
+    border-top: 1.5px solid var(--g300);
+    padding-top: 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--g500);
+  }
+  footer .k { font-family: var(--serif); font-style: italic; color: var(--g700); font-size: 15px; }
+  footer a { color: var(--clay); text-decoration-color: var(--oat); text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <button class="theme-toggle" id="themeToggle" type="button">
+      <span class="dot"></span><span id="themeLabel">DARK</span>
+    </button>
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Style guide demo</div>
+        <h1>質感來自<em>克制</em>，不是裝飾</h1>
+        <p class="intro">
+          這一頁完整重現 Anthropic 編輯風格的設計系統——暖色米白、陶土橘強調、
+          serif 標題配 mono 標籤——並額外設計了原版沒有的<strong>深色模式</strong>。
+          按右上角的切換鈕試試：所有顏色都由 CSS 變數驅動，一個屬性就能換膚。
+        </p>
+        <nav class="toc">
+          <a href="#principles">設計原則 <span class="n">3</span></a>
+          <a href="#components">元件 <span class="n">3</span></a>
+          <a href="#dark">深色模式 <span class="n">2</span></a>
+        </nav>
+      </div>
+      <div class="hero-fig" aria-hidden="true">
+        <div class="q c1"><span class="tag">Clay #D97757</span></div>
+        <div class="q c2"><span class="tag">Oat #E3DACC</span></div>
+        <div class="q c3"><span class="tag">Olive #788C5D</span></div>
+        <div class="q c4"><span class="tag">Serif italic</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="principles">
+    <div class="sec-head"><span class="idx">01</span><h2>設計原則</h2><span class="count">3 條</span></div>
+    <p class="sec-intro">這個風格好看的原因不是加了什麼，而是拿掉了什麼：沒有漸層、沒有照片、沒有第二個強調色。剩下的每一個決定都往「高級紙本刊物」的方向收斂。</p>
+    <div class="grid">
+      <a class="card" href="#principles">
+        <div class="thumb"><svg viewBox="0 0 120 80"><rect class="wh" x="10" y="10" width="26" height="26" rx="5"/><rect class="cl" x="44" y="10" width="26" height="26" rx="5"/><rect class="oa" x="78" y="10" width="26" height="26" rx="5"/><rect class="fl" x="10" y="44" width="26" height="26" rx="5"/><rect class="ol" x="44" y="44" width="26" height="26" rx="5"/><rect class="sl" x="78" y="44" width="26" height="26" rx="5"/></svg></div>
+        <div class="body">
+          <div class="title">一個強調色就夠</div>
+          <div class="desc">陶土橘只出現在四個地方：章節編號、標題裡的斜體關鍵詞、hover 狀態、小圓點。其餘全部交給暖灰階——灰色偏黃不偏藍，這是「暖」的來源。</div>
+          <div class="file"><span>--clay: #D97757</span><span class="arrow">→</span></div>
+        </div>
+      </a>
+      <a class="card" href="#principles">
+        <div class="thumb"><svg viewBox="0 0 120 80"><text class="serif" x="10" y="52" font-size="46" font-style="italic">Aa</text><line class="ln" x1="66" y1="24" x2="108" y2="24"/><line class="ln" x1="66" y1="36" x2="100" y2="36"/><line class="ln" x1="66" y1="48" x2="106" y2="48"/><line class="lc" x1="66" y1="62" x2="88" y2="62"/></svg></div>
+        <div class="body">
+          <div class="title">三種字體各司其職</div>
+          <div class="desc">Serif 負責標題（weight 500、負字距），mono 負責標籤與編號（大寫、寬字距），sans 負責內文。三者對比就是「編輯感」的骨架。</div>
+          <div class="file"><span>serif / mono / sans</span><span class="arrow">→</span></div>
+        </div>
+      </a>
+      <a class="card" href="#principles">
+        <div class="thumb"><svg viewBox="0 0 120 80"><rect class="wh" x="14" y="12" width="92" height="56" rx="10"/><rect class="st da" x="26" y="24" width="68" height="32" rx="6"/><circle class="cl" cx="94" cy="20" r="4"/></svg></div>
+        <div class="body">
+          <div class="title">1.5px 邊框與大留白</div>
+          <div class="desc">所有邊框一律 1.5px——比 1px 更有存在感、比 2px 更輕盈。段落間距 72px 起跳，留白本身就是排版元素。</div>
+          <div class="file"><span>border: 1.5px solid</span><span class="arrow">→</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="components">
+    <div class="sec-head"><span class="idx">02</span><h2>元件</h2><span class="count">3 個</span></div>
+    <p class="sec-intro">卡片、pill 導覽、SVG 縮圖——每個元件的 hover 都有一組協調的微動作：位移、陰影、變色同時發生，150ms 完成。</p>
+    <div class="grid">
+      <a class="card" href="#components">
+        <div class="thumb"><svg viewBox="0 0 120 80"><rect class="wh" x="20" y="8" width="80" height="56" rx="8"/><rect class="oa" x="20" y="8" width="80" height="22" rx="8"/><rect class="fl" x="28" y="38" width="52" height="4" rx="2"/><rect class="fl" x="28" y="48" width="40" height="4" rx="2"/><line class="lc" x1="28" y1="57" x2="44" y2="57"/><path class="lc" d="M88 55 l6 0" stroke-width="2.5"/><path class="lc" d="M91 52 l3 3 l-3 3" fill="none"/></svg></div>
+        <div class="body">
+          <div class="title">卡片：懸浮＋陰影＋箭頭</div>
+          <div class="desc">Hover 這張卡片看看：上移 3px、柔和陰影、邊框變深、縮圖底色變燕麥、右下箭頭右移並轉橘——五件事同步發生。</div>
+          <div class="file"><span>translateY(-3px)</span><span class="arrow">→</span></div>
+        </div>
+      </a>
+      <a class="card" href="#components">
+        <div class="thumb"><svg viewBox="0 0 120 80"><rect class="wh" x="10" y="30" width="38" height="18" rx="9"/><rect class="oa" x="54" y="30" width="30" height="18" rx="9"/><rect class="wh" x="90" y="30" width="20" height="18" rx="9"/><line class="ln" x1="18" y1="39" x2="40" y2="39"/><line class="ln" x1="62" y1="39" x2="76" y2="39"/><circle class="cl" cx="100" cy="39" r="3"/></svg></div>
+        <div class="body">
+          <div class="title">Pill 導覽</div>
+          <div class="desc">全圓角（border-radius: 999px）、1.5px 邊框、12.5px 小字，後面跟一個 mono 數字。hover 時邊框變深、數字轉橘。</div>
+          <div class="file"><span>border-radius: 999px</span><span class="arrow">→</span></div>
+        </div>
+      </a>
+      <a class="card" href="#components">
+        <div class="thumb"><svg viewBox="0 0 120 80"><rect class="wh" x="12" y="10" width="60" height="60" rx="6"/><line class="ln" x1="22" y1="24" x2="60" y2="24"/><line class="ln" x1="22" y1="36" x2="52" y2="36"/><circle class="cl" cx="44" cy="52" r="5"/><path class="ol" d="M22 62 L34 48 L46 62 Z"/><circle class="lc da" cx="94" cy="34" r="14" fill="none"/><line class="lc" x1="103" y1="45" x2="112" y2="54"/></svg></div>
+        <div class="body">
+          <div class="title">幾何 SVG 縮圖</div>
+          <div class="desc">不用照片、不用 icon font。每張縮圖都是十幾個幾何圖形拼成的小插畫：2.5px 線稿、圓角矩形、虛線圓，只用系統色票。</div>
+          <div class="file"><span>stroke-width: 2.5</span><span class="arrow">→</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="dark">
+    <div class="sec-head"><span class="idx">03</span><h2>深色模式</h2><span class="count">原版沒有</span></div>
+    <p class="sec-intro">深色版不是把顏色反轉，而是把「暖」保留下來：背景是暖黑不是純黑，橘色提亮一階補足對比度，燕麥色降暗成焦糖，陰影加深。所有切換只靠一個 data-theme 屬性。</p>
+    <div class="grid">
+      <a class="card" href="#dark">
+        <div class="thumb"><svg viewBox="0 0 120 80"><circle class="oa" cx="40" cy="40" r="24"/><path class="sl" d="M64 16 a24 24 0 1 0 0 48 a19 19 0 0 1 0 -48 Z"/><circle class="cl" cx="98" cy="24" r="4"/><circle class="fl" cx="104" cy="44" r="3"/><circle class="fl" cx="92" cy="58" r="2.5"/></svg></div>
+        <div class="body">
+          <div class="title">暖黑，不是純黑</div>
+          <div class="desc">背景 #1A1917、卡片 #232220——帶一點黃調的深色，和亮色版的米白系出同源。純 #000 會讓整個氣質瞬間變成「科技感」，正是要避免的。</div>
+          <div class="file"><span>--bg: #1A1917</span><span class="arrow">→</span></div>
+        </div>
+      </a>
+      <a class="card" href="#dark">
+        <div class="thumb"><svg viewBox="0 0 120 80"><rect class="wh" x="10" y="14" width="44" height="52" rx="6"/><rect class="sl" x="66" y="14" width="44" height="52" rx="6"/><rect class="cl" x="18" y="24" width="20" height="8" rx="4"/><rect class="cl" x="74" y="24" width="20" height="8" rx="4"/><rect class="fl" x="18" y="40" width="28" height="4" rx="2"/><rect class="fl" x="18" y="50" width="22" height="4" rx="2"/><rect class="oa" x="74" y="40" width="28" height="4" rx="2"/><rect class="oa" x="74" y="50" width="22" height="4" rx="2"/><line class="lc da" x1="54" y1="40" x2="66" y2="40"/></svg></div>
+        <div class="body">
+          <div class="title">語意化變數換膚</div>
+          <div class="desc">所有元件只認 --bg、--paper、--ink 這些語意變數，不認具體色碼。[data-theme="dark"] 覆寫十三個變數，整站 200ms 過渡完成切換，偏好存在 localStorage。</div>
+          <div class="file"><span>[data-theme="dark"]</span><span class="arrow">→</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span class="k">好的風格不是選了什麼，而是敢不選什麼。</span>
+    <span><a href="anthropic-editorial-style.md">anthropic-editorial-style.md</a></span>
+  </footer>
+
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('themeToggle');
+    var label = document.getElementById('themeLabel');
+    var saved = localStorage.getItem('theme');
+    var theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    apply(theme);
+    btn.addEventListener('click', function () {
+      theme = (theme === 'dark') ? 'light' : 'dark';
+      localStorage.setItem('theme', theme);
+      apply(theme);
+    });
+    function apply(t) {
+      root.setAttribute('data-theme', t);
+      label.textContent = (t === 'dark') ? 'LIGHT' : 'DARK';
+    }
+  })();
+</script>
+</body>
+</html>
